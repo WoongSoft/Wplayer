@@ -1,0 +1,93 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+Copyright (C) 2026 WoongSoft
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+--------------------------------------------------------------------------------
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+--------------------------------------------------------------------------------
+
+This project incorporates components from the projects listed below.
+The original copyright notices and the licenses under which WoongSoft
+received such components are set forth below.
+
+1. FFmpeg shared binary distribution
+   Distribution folder: ffmpeg-7.1.1-full_build-shared
+   Distribution name: FFmpeg 64-bit shared Windows build from www.gyan.dev
+   Version: 7.1.1-full_build-www.gyan.dev
+   License: GNU General Public License, Version 3
+   Upstream source reference: https://github.com/FFmpeg/FFmpeg/commit/db69d06eee
+   Bundled license files:
+   - ffmpeg-7.1.1-full_build-shared\LICENSE
+   - ffmpeg-7.1.1-full_build-shared\README.txt
+   Shared libraries currently present in this workspace:
+   - avcodec-61.dll
+   - avdevice-61.dll
+   - avfilter-10.dll
+   - avformat-61.dll
+   - avutil-59.dll
+   - postproc-58.dll
+   - swresample-5.dll
+   - swscale-8.dll
+   Notes:
+   - The bundled FFmpeg distribution is a shared build, not a static build.
+   - The bundled README identifies this build itself as GPL v3.
+   - This build is configured with multiple external libraries; see the bundled
+     README for the complete build configuration and enabled external libraries.
+
+2. FFmpeg.AutoGen (https://github.com/Ruslan-B/FFmpeg.AutoGen)
+   Package version used by this project: 7.1.0
+   License: MIT
+   Copyright (c) Ruslan Balanukhin
+
+3. Microsoft.Extensions.DependencyInjection (https://github.com/dotnet/runtime)
+   Package version used by this project: 8.0.1
+   License: MIT
+   Copyright (c) .NET Foundation and Contributors
+
+4. SkiaSharp (https://github.com/mono/SkiaSharp)
+   Package version used by this project: 2.88.8
+   License: MIT
+   Copyright (c) 2015-2016 Xamarin, Inc.
+   Copyright (c) 2017-2018 Microsoft Corp.
+
+5. SkiaSharp.Views.WPF (https://github.com/mono/SkiaSharp)
+   Package version used by this project: 2.88.8
+   License: MIT
+   Copyright (c) 2015-2016 Xamarin, Inc.
+   Copyright (c) 2017-2018 Microsoft Corp.
+
+--------------------------------------------------------------------------------
+MIT License Text (for items 2-5 above)
+--------------------------------------------------------------------------------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
