@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="SharedTheme.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <sys:Boolean x:Key="ThemeDictionaryMarker">True</sys:Boolean>
+
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#FF0F172A" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FF111827" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="#FF1F2937" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#FF334155" />
+    <SolidColorBrush x:Key="TextBrush" Color="#FFF8FAFC" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#FFCBD5E1" />
+    <SolidColorBrush x:Key="DisabledTextBrush" Color="#FF7C8CA3" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#FFF8FAFC" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#FFCBD5E1" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF9CA3AF" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#FFD1D5DB" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#FF6B7280" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FF0F172A" />
+    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#FF111827" />
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FF111827" />
+    <SolidColorBrush x:Key="ControlPanelBackgroundBrush" Color="#FF111827" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FF1F2937" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#FF334155" />
+    <SolidColorBrush x:Key="PlaybackAreaBackgroundBrush" Color="#FF0F172A" />
+    <SolidColorBrush x:Key="VideoSurfaceBackgroundBrush" Color="#FF020617" />
+    <SolidColorBrush x:Key="OverlayBackgroundBrush" Color="#CC111827" />
+    <SolidColorBrush x:Key="ScrollBarThumbBrush" Color="#FF475569" />
+    <SolidColorBrush x:Key="ScrollBarThumbHoverBrush" Color="#FF6B7280" />
+    <SolidColorBrush x:Key="ScrollBarThumbPressedBrush" Color="#FF9CA3AF" />
+    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#FF0F172A" />
+    <SolidColorBrush x:Key="TitleBarForegroundBrush" Color="#FFF8FAFC" />
+    <SolidColorBrush x:Key="TitleBarBorderBrush" Color="#FF1F2937" />
+    <SolidColorBrush x:Key="TitleBarButtonHoverBrush" Color="#FF1F2937" />
+    <SolidColorBrush x:Key="TitleBarButtonPressedBrush" Color="#FF334155" />
+    <SolidColorBrush x:Key="TitleBarCloseHoverBrush" Color="#FFE74856" />
+    <SolidColorBrush x:Key="TitleBarClosePressedBrush" Color="#FFC93C48" />
+    <SolidColorBrush x:Key="TitleBarCloseTextBrush" Color="#FFFFFFFF" />
+</ResourceDictionary>

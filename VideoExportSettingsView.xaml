@@ -1,0 +1,281 @@
+<UserControl x:Class="ID660.VideoExportSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock FontSize="24"
+                       FontWeight="SemiBold"
+                       Text="{Binding Title}" />
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,10,0,0"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       Text="Save the source video as a new file." />
+
+            <Border Grid.Row="2"
+                    Margin="0,20,0,0"
+                    Padding="14"
+                    Background="{DynamicResource CardBackgroundBrush}"
+                    BorderBrush="{DynamicResource InputBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <StackPanel>
+                    <TextBlock FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Text="Source File" />
+                    <TextBox Margin="0,8,0,0"
+                             Style="{StaticResource DialogTextBoxStyle}"
+                             IsReadOnly="True"
+                             Text="{Binding SourceVideoPath, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="3"
+                    Margin="0,12,0,0"
+                    Padding="14"
+                    Background="{DynamicResource CardBackgroundBrush}"
+                    BorderBrush="{DynamicResource InputBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.ColumnSpan="2"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Text="Output File" />
+
+                    <TextBox Grid.Row="1"
+                             Margin="0,8,12,0"
+                             Style="{StaticResource DialogTextBoxStyle}"
+                             Text="{Binding OutputVideoPath, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <Button Grid.Row="1"
+                            Grid.Column="1"
+                            MinWidth="92"
+                            Margin="0,8,0,0"
+                            Style="{StaticResource DialogButtonStyle}"
+                            Command="{Binding BrowseOutputPathCommand}"
+                            Content="Browse" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="4"
+                    Margin="0,12,0,0"
+                    Padding="14"
+                    Background="{DynamicResource CardBackgroundBrush}"
+                    BorderBrush="{DynamicResource InputBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <StackPanel>
+                    <CheckBox Margin="0,0,0,8"
+                              IsChecked="{Binding ShowVideoExportHelp}"
+                              Content="Show Help" />
+
+                    <Border Margin="0,0,0,12"
+                            Padding="10"
+                            Background="{DynamicResource InputBackgroundBrush}"
+                            BorderBrush="{DynamicResource InputBorderBrush}"
+                            BorderThickness="1"
+                            Visibility="{Binding VideoExportHelpVisibility}">
+                        <TextBlock Foreground="{DynamicResource SecondaryTextBrush}"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding VideoExportHelpText}" />
+                    </Border>
+
+                    <StackPanel Margin="0,0,0,8"
+                                Visibility="{Binding VideoExportCodecVisibility}">
+                        <TextBlock Margin="0,0,0,6"
+                                   FontWeight="Bold"
+                                   Text="Video Codec" />
+                        <ComboBox Style="{StaticResource DialogComboBoxStyle}"
+                                  SelectedItem="{Binding SelectedVideoExportCodec}"
+                                  ItemsSource="{Binding AvailableVideoExportCodecs}"
+                                  DisplayMemberPath="Name" />
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Visibility="{Binding VideoExportDescriptionsVisibility}"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding VideoExportCodecDescription}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,8"
+                                Visibility="{Binding VideoExportPixelFormatVisibility}">
+                        <TextBlock Margin="0,0,0,6"
+                                   FontWeight="Bold"
+                                   Text="Pixel Format" />
+                        <ComboBox Style="{StaticResource DialogComboBoxStyle}"
+                                  SelectedItem="{Binding SelectedVideoExportPixelFormat}"
+                                  ItemsSource="{Binding AvailableVideoExportPixelFormats}"
+                                  DisplayMemberPath="Name" />
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Visibility="{Binding VideoExportDescriptionsVisibility}"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding VideoExportPixelFormatDescription}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,8"
+                                Visibility="{Binding VideoExportPresetVisibility}">
+                        <TextBlock Margin="0,0,0,6"
+                                   FontWeight="Bold"
+                                   Text="{Binding VideoExportPresetLabel}" />
+                        <ComboBox Style="{StaticResource DialogComboBoxStyle}"
+                                  SelectedItem="{Binding SelectedVideoExportPreset}"
+                                  ItemsSource="{Binding AvailableVideoExportPresets}"
+                                  DisplayMemberPath="Name" />
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Visibility="{Binding VideoExportDescriptionsVisibility}"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding VideoExportPresetDescription}" />
+                    </StackPanel>
+
+                    <TextBlock Margin="0,0,0,6"
+                               FontWeight="Bold"
+                               Text="Output Resolution" />
+                    <StackPanel Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="80" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock VerticalAlignment="Center"
+                                       Text="X" />
+                            <TextBox Grid.Column="1"
+                                     Margin="8,0,0,0"
+                                     Style="{StaticResource DialogTextBoxStyle}"
+                                     VerticalContentAlignment="Center"
+                                     Text="{Binding CustomVideoExportWidth, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Grid.Column="2"
+                                       Margin="12,0,0,0"
+                                       VerticalAlignment="Center"
+                                       Text="Y" />
+                            <TextBox Grid.Column="3"
+                                     Margin="8,0,0,0"
+                                     Style="{StaticResource DialogTextBoxStyle}"
+                                     VerticalContentAlignment="Center"
+                                     Text="{Binding CustomVideoExportHeight, UpdateSourceTrigger=PropertyChanged}" />
+                            <ComboBox Grid.Column="4"
+                                      Margin="12,0,0,0"
+                                      Style="{StaticResource DialogComboBoxStyle}"
+                                      SelectedItem="{Binding SelectedVideoExportResolution}"
+                                      ItemsSource="{Binding VideoExportResolutions}"
+                                      DisplayMemberPath="Name" />
+                        </Grid>
+                        <TextBlock Margin="0,6,0,0"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Visibility="{Binding VideoExportDescriptionsVisibility}"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding CustomVideoExportResolutionHintText}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,0,0,8"
+                                Visibility="{Binding VideoExportQualityVisibility}">
+                        <TextBlock FontWeight="Bold"
+                                   Text="{Binding VideoExportQualitySectionTitle}" />
+                        <TextBlock Margin="0,0,0,6"
+                                   FontWeight="Bold"
+                                   Text="{Binding VideoExportQualityLabel}" />
+                        <Slider x:Name="QualitySlider"
+                                Minimum="{Binding VideoExportQualityMinimum}"
+                                Maximum="{Binding VideoExportQualityMaximum}"
+                                TickFrequency="1"
+                                IsSnapToTickEnabled="True"
+                                 PreviewMouseLeftButtonDown="OnQualitySliderPreviewMouseLeftButtonDown"
+                                 PreviewMouseMove="OnQualitySliderPreviewMouseMove"
+                                 PreviewMouseLeftButtonUp="OnQualitySliderPreviewMouseLeftButtonUp"
+                                 LostMouseCapture="OnQualitySliderLostMouseCapture"
+                                Value="{Binding VideoExportQuality}" />
+                        <TextBlock Margin="0,4,0,0"
+                                   Text="{Binding VideoExportQualityText}" />
+                        <TextBlock Margin="0,4,0,0"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Visibility="{Binding VideoExportDescriptionsVisibility}"
+                                   TextWrapping="Wrap"
+                                   Text="{Binding VideoExportQualityDescription}" />
+                    </StackPanel>
+
+                    <CheckBox Margin="0,0,0,8"
+                              IsChecked="{Binding IncludeSourceAudio}"
+                              Content="Include Source Audio" />
+
+                    <TextBlock Margin="0,0,0,4"
+                               FontWeight="Bold"
+                               Text="Estimated File Size" />
+                    <TextBlock Foreground="{DynamicResource SecondaryTextBrush}"
+                               Visibility="{Binding VideoExportDescriptionsVisibility}"
+                               TextWrapping="Wrap"
+                               Text="{Binding EstimatedVideoExportSizeText}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="5"
+                    Margin="0,12,0,0"
+                    Padding="14"
+                    Background="{DynamicResource CardBackgroundBrush}"
+                    BorderBrush="{DynamicResource InputBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <StackPanel>
+                    <TextBlock FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Text="Status" />
+                    <TextBlock Margin="0,8,0,0"
+                               TextWrapping="Wrap"
+                               Text="{Binding StatusMessage}" />
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="6"
+                  Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="1"
+                        MinWidth="96"
+                        Margin="0,0,8,0"
+                        Style="{StaticResource PrimaryDialogButtonStyle}"
+                        Command="{Binding SaveCommand}"
+                        Content="{Binding SaveVideoButtonText}" />
+
+                <Button Grid.Column="2"
+                        MinWidth="96"
+                        Style="{StaticResource DialogButtonStyle}"
+                        Command="{Binding CloseCommand}"
+                        Content="Close" />
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>
